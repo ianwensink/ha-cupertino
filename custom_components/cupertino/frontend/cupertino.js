@@ -25,7 +25,7 @@
 
 const G = (window.__cupertino ??= { sheets: new Map(), roots: new Set(), gen: 0 });
 G.gen++;
-G.version = '1.0.2';
+G.version = '1.0.3';
 
 /* ───────────────────────────── Veren (linear()) ──────────────────────────── */
 // SwiftUI-achtige parametrisatie: bounce (0 = kritisch gedempt) + perceptuele duur.
@@ -215,6 +215,16 @@ ha-tab-group-tab { --ha-tab-group-tab-height: 36px !important; height: 36px !imp
 ha-tab-group-tab::part(base) { padding: 0 14px !important; height: 36px; }
 .edit-mode .toolbar { ${glass('--cupertino-glass-thick')} border-radius: 9999px; margin: 0 12px; pointer-events: auto; }
 .edit-mode .toolbar > * { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* Bewerkmodus: tabs op een eigen rij, met de knop voor een nieuwe weergave er direct naast */
+.tab-bar { justify-content: center; align-items: center; gap: 8px; margin-top: 6px; padding-inline: 12px !important; }
+.tab-bar > * { pointer-events: auto; }
+.tab-bar ha-tab-group { margin-inline: 0; }
+.tab-bar > ha-icon-button { --ha-icon-button-size: 44px; flex: none; border-radius: 9999px; ${glass()} color: var(--primary-text-color); }
+.edit-mode ha-tab-group { --ha-tab-indicator-color: transparent; --ha-tab-active-text-color: var(--primary-text-color); }
+.edit-mode ha-tab-group-tab::part(base) { margin-top: 0 !important; }
+.edit-mode ha-tab-group-tab[aria-selected="true"]::part(base) { padding: 0 4px !important; }
+.edit-icon.view { --ha-icon-button-size: 32px; --mdc-icon-size: 18px; padding: 0 !important; }
+.edit-icon.handle { width: 32px; height: 32px; padding: 7px !important; box-sizing: border-box; }
 #add-view ha-svg-icon { background-color: rgb(var(--cupertino-accent)) !important; border-radius: 50% !important; }
 `;
 
