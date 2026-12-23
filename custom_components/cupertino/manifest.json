@@ -1,0 +1,14 @@
+{
+  "domain": "cupertino",
+  "name": "Cupertino Theme (Unofficial)",
+  "codeowners": ["@ianwensink"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/ianwensink/ha-cupertino",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/ianwensink/ha-cupertino/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.2"
+}

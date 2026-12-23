@@ -1,0 +1,513 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Cupertino — onofficieel glas-thema voor Home Assistant, geïnspireerd op iOS/macOS 26
+# Niet gelieerd aan, goedgekeurd of gesponsord door Apple Inc. / Not affiliated with Apple Inc.
+#
+# Hoort bij cupertino.js (controls, motion, sheets, glas-chrome). De integratie
+# (../__init__.py) registreert beide; dit bestand hoeft niet naar /config/themes.
+#
+# Accent aanpassen = één variabele per modus: `cupertino-accent` (RGB-triplet).
+# Alle kleuren zijn triplets ("r, g, b") zodat tints via rgba(var(--x), .15)
+# overal werken (ook in WebKit, zonder color-mix).
+# Geen externe resources: de wallpaper is een CSS-gradient.
+# ─────────────────────────────────────────────────────────────────────────────
+Cupertino:
+  # Marker waar de JS-module op gate't (naast de themanaam).
+  cupertino-theme: "1"
+
+  # ── Typografie (SF via system font stack) ─────────────────────────────────
+  cupertino-font: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif'
+  cupertino-font-mono: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace'
+  ha-font-family-body: var(--cupertino-font)
+  ha-font-family-heading: var(--cupertino-font)
+  ha-font-family-longform: var(--cupertino-font)
+  ha-font-family-code: var(--cupertino-font-mono)
+  primary-font-family: var(--cupertino-font)
+  paper-font-common-base_-_font-family: var(--cupertino-font)
+  mdc-typography-font-family: var(--cupertino-font)
+  ha-font-smoothing: antialiased
+  ha-moz-osx-font-smoothing: grayscale
+  ha-font-weight-medium: "500"
+  ha-font-weight-bold: "600"
+  ha-font-weight-heading: "600"
+  ha-font-weight-action: "500"
+  ha-card-header-font-size: 20px
+  ha-card-header-font-family: var(--cupertino-font)
+
+  # ── Vorm: concentrische radii, capsules ───────────────────────────────────
+  cupertino-radius-card: 26px
+  cupertino-radius-sheet: 36px
+  cupertino-radius-control: 14px # = kaart-radius − kaart-padding (12px)
+  ha-border-radius-sm: 8px
+  ha-border-radius-md: 12px
+  ha-border-radius-lg: 16px
+  ha-border-radius-xl: 20px
+  ha-border-radius-2xl: 26px
+  ha-border-radius-3xl: 30px
+  ha-border-radius-4xl: 34px
+  ha-border-radius-5xl: 38px
+  ha-border-radius-pill: 9999px
+  ha-card-border-radius: var(--cupertino-radius-card)
+  ha-dialog-border-radius: var(--cupertino-radius-sheet)
+  ha-bottom-sheet-border-radius: var(--cupertino-radius-sheet)
+  feature-border-radius: var(--cupertino-radius-control)
+  ha-tile-icon-border-radius: 9999px
+  ha-badge-border-radius: 9999px
+  ha-chip-border-radius: 9999px
+  mush-chip-border-radius: 9999px
+  mush-control-border-radius: var(--cupertino-radius-control)
+  mush-badge-border-radius: 9999px
+  bubble-border-radius: var(--cupertino-radius-card)
+  bubble-main-background-color: var(--cupertino-card-bg)
+  mdc-shape-small: 12px
+  mdc-shape-medium: 16px
+  mdc-shape-large: 26px
+  wa-border-radius-s: 8px
+  wa-border-radius-m: 12px
+  wa-border-radius-l: 16px
+  wa-panel-border-radius: 20px
+  wa-form-control-border-radius: 12px
+
+  # ── Accent & semantische kleuren ──────────────────────────────────────────
+  primary-color: rgb(var(--cupertino-accent))
+  rgb-primary-color: var(--cupertino-accent)
+  light-primary-color: rgba(var(--cupertino-accent), 0.5)
+  dark-primary-color: rgb(var(--cupertino-accent))
+  darker-primary-color: rgb(var(--cupertino-accent))
+  accent-color: rgb(var(--cupertino-accent))
+  rgb-accent-color: var(--cupertino-accent)
+  text-primary-color: "#FFFFFF"
+  rgb-text-primary-color: 255, 255, 255
+  text-light-primary-color: rgb(var(--cupertino-label))
+  primary-text-color: rgb(var(--cupertino-label))
+  rgb-primary-text-color: var(--cupertino-label)
+  secondary-text-color: var(--cupertino-label-2)
+  rgb-secondary-text-color: var(--cupertino-label-2-rgb)
+  disabled-text-color: var(--cupertino-label-3)
+  disabled-color: rgb(var(--cupertino-gray))
+  divider-color: var(--cupertino-separator)
+  outline-color: var(--cupertino-separator)
+  outline-hover-color: var(--cupertino-label-3)
+  error-color: rgb(var(--cupertino-red))
+  rgb-error-color: var(--cupertino-red)
+  warning-color: rgb(var(--cupertino-orange))
+  rgb-warning-color: var(--cupertino-orange)
+  success-color: rgb(var(--cupertino-green))
+  rgb-success-color: var(--cupertino-green)
+  info-color: rgb(var(--cupertino-accent))
+  rgb-info-color: var(--cupertino-accent)
+
+  # HA-palet → Apple system colors
+  red-color: rgb(var(--cupertino-red))
+  pink-color: rgb(var(--cupertino-pink))
+  purple-color: rgb(var(--cupertino-purple))
+  deep-purple-color: rgb(var(--cupertino-indigo))
+  indigo-color: rgb(var(--cupertino-indigo))
+  blue-color: rgb(var(--cupertino-blue))
+  light-blue-color: rgb(var(--cupertino-cyan))
+  cyan-color: rgb(var(--cupertino-cyan))
+  teal-color: rgb(var(--cupertino-teal))
+  green-color: rgb(var(--cupertino-green))
+  light-green-color: rgb(var(--cupertino-mint))
+  lime-color: rgb(var(--cupertino-mint))
+  yellow-color: rgb(var(--cupertino-yellow))
+  amber-color: rgb(var(--cupertino-yellow))
+  orange-color: rgb(var(--cupertino-orange))
+  deep-orange-color: rgb(var(--cupertino-red))
+  brown-color: rgb(var(--cupertino-brown))
+  grey-color: rgb(var(--cupertino-gray))
+  light-grey-color: rgb(var(--cupertino-gray-3))
+  dark-grey-color: rgb(var(--cupertino-gray-2))
+  blue-grey-color: rgb(var(--cupertino-gray))
+
+  # ── Vlakken ───────────────────────────────────────────────────────────────
+  primary-background-color: var(--cupertino-bg)
+  secondary-background-color: var(--cupertino-bg-2)
+  clear-background-color: var(--cupertino-bg-elevated)
+  card-background-color: var(--cupertino-bg-elevated)
+  rgb-card-background-color: var(--cupertino-bg-elevated-rgb)
+  lovelace-background: var(--cupertino-wallpaper)
+  background-image: none
+  app-theme-color: var(--cupertino-bg)
+
+  # Kaarten = "regular" glas op de wallpaper. Bewust géén backdrop-filter per
+  # kaart (de wallpaper is al zacht → visueel gelijk, veel goedkoper op tablets).
+  # Wil je echte blur per kaart: cupertino-card-backdrop: blur(24px) saturate(180%)
+  cupertino-card-backdrop: none
+  ha-card-background: var(--cupertino-card-bg)
+  ha-card-backdrop-filter: var(--cupertino-card-backdrop)
+  ha-card-border-width: 0px
+  ha-card-border-color: transparent
+  ha-card-box-shadow: var(--cupertino-rim), var(--cupertino-shadow-card)
+
+  # Dialogen / sheets
+  ha-dialog-surface-background: var(--cupertino-glass-thick)
+  ha-dialog-surface-backdrop-filter: var(--cupertino-blur)
+  ha-dialog-scrim-backdrop-filter: blur(6px) saturate(120%)
+  dialog-backdrop-filter: blur(6px) saturate(120%)
+  dialog-box-shadow: var(--cupertino-rim), var(--cupertino-shadow-float)
+  mdc-dialog-scrim-color: var(--cupertino-scrim)
+  md-sys-color-scrim: "#000"
+
+  # Zijbalk + topbalk (de module maakt hier zwevend glas van)
+  sidebar-background-color: var(--cupertino-glass)
+  sidebar-menu-button-background-color: transparent
+  sidebar-text-color: rgb(var(--cupertino-label))
+  sidebar-icon-color: rgb(var(--cupertino-accent))
+  sidebar-selected-text-color: rgb(var(--cupertino-label))
+  sidebar-selected-icon-color: rgb(var(--cupertino-accent))
+  app-header-background-color: var(--cupertino-glass)
+  app-header-backdrop-filter: var(--cupertino-blur)
+  app-header-text-color: rgb(var(--cupertino-label))
+  app-header-selection-bar-color: rgb(var(--cupertino-accent))
+  app-header-edit-background-color: var(--cupertino-glass-thick)
+  app-header-edit-text-color: rgb(var(--cupertino-label))
+  app-header-border-bottom: none
+  bar-box-shadow: none
+  header-height: 56px
+
+  # ── Controls ──────────────────────────────────────────────────────────────
+  cupertino-switch-on: var(--cupertino-green)
+  switch-checked-color: rgb(var(--cupertino-switch-on))
+  switch-checked-button-color: "#FFFFFF"
+  switch-checked-track-color: rgb(var(--cupertino-switch-on))
+  switch-unchecked-button-color: "#FFFFFF"
+  switch-unchecked-track-color: var(--cupertino-fill)
+  slider-color: rgb(var(--cupertino-accent))
+  slider-secondary-color: rgba(var(--cupertino-accent), 0.5)
+  slider-track-color: var(--cupertino-fill)
+  ha-slider-track-color: var(--cupertino-fill)
+  ha-slider-thumb-color: "#FFFFFF"
+  paper-slider-knob-color: "#FFFFFF"
+  input-fill-color: var(--cupertino-fill-3)
+  input-ink-color: rgb(var(--cupertino-label))
+  input-label-ink-color: var(--cupertino-label-2)
+  input-idle-line-color: transparent
+  input-hover-line-color: transparent
+  input-disabled-fill-color: var(--cupertino-fill-4)
+  input-dropdown-icon-color: var(--cupertino-label-2)
+  input-outlined-idle-border-color: var(--cupertino-separator)
+  input-outlined-hover-border-color: var(--cupertino-label-3)
+  ha-color-form-background: var(--cupertino-fill-3)
+  ha-color-form-background-hover: var(--cupertino-fill-2)
+  ha-color-form-background-disabled: var(--cupertino-fill-4)
+  ha-color-focus: rgba(var(--cupertino-accent), 0.6)
+  wa-focus-ring-color: rgba(var(--cupertino-accent), 0.6)
+  wa-focus-ring-width: 3px
+  wa-focus-ring-offset: 1px
+  chip-background-color: var(--cupertino-fill-3)
+  ha-assist-chip-filled-container-color: var(--cupertino-fill-3)
+  ha-assist-chip-active-container-color: rgba(var(--cupertino-accent), 0.18)
+  label-badge-background-color: var(--cupertino-bg-elevated)
+  label-badge-text-color: rgb(var(--cupertino-label))
+  label-badge-red: rgb(var(--cupertino-red))
+  label-badge-blue: rgb(var(--cupertino-blue))
+  label-badge-green: rgb(var(--cupertino-green))
+  label-badge-yellow: rgb(var(--cupertino-yellow))
+  label-badge-grey: rgb(var(--cupertino-gray))
+  scrollbar-thumb-color: var(--cupertino-label-3)
+  markdown-code-background-color: var(--cupertino-fill-3)
+  code-editor-background-color: var(--cupertino-bg-elevated)
+  table-header-background-color: transparent
+  table-row-background-color: transparent
+  table-row-alternative-background-color: var(--cupertino-fill-4)
+  data-table-background-color: transparent
+  ha-tooltip-background-color: var(--cupertino-tooltip-bg)
+  ha-tooltip-text-color: "#FFFFFF"
+  ha-tooltip-border-radius: 8px
+
+  # HA design tokens (ha-color-*) → Apple fills / tints
+  ha-color-text-primary: rgb(var(--cupertino-label))
+  ha-color-text-secondary: var(--cupertino-label-2)
+  ha-color-text-disabled: var(--cupertino-label-3)
+  ha-color-text-link: rgb(var(--cupertino-accent))
+  ha-color-surface-default: var(--cupertino-bg-elevated)
+  ha-color-surface-low: var(--cupertino-bg-2)
+  ha-color-surface-lower: var(--cupertino-bg)
+  ha-color-on-surface-default: rgb(var(--cupertino-label))
+  ha-color-border-neutral-quiet: var(--cupertino-separator)
+  ha-color-border-neutral-normal: var(--cupertino-label-3)
+  ha-color-border-neutral-loud: var(--cupertino-label-2)
+  ha-color-fill-neutral-quiet-resting: var(--cupertino-fill-4)
+  ha-color-fill-neutral-quiet-hover: var(--cupertino-fill-3)
+  ha-color-fill-neutral-quiet-active: var(--cupertino-fill-2)
+  ha-color-fill-neutral-normal-resting: var(--cupertino-fill-3)
+  ha-color-fill-neutral-normal-hover: var(--cupertino-fill-2)
+  ha-color-fill-neutral-normal-active: var(--cupertino-fill)
+  ha-color-fill-neutral-loud-resting: rgb(var(--cupertino-gray))
+  ha-color-fill-neutral-loud-hover: rgba(var(--cupertino-gray), 0.85)
+  ha-color-fill-neutral-loud-active: rgba(var(--cupertino-gray), 0.7)
+  ha-color-on-neutral-quiet: rgb(var(--cupertino-label))
+  ha-color-on-neutral-normal: rgb(var(--cupertino-label))
+  ha-color-on-neutral-loud: "#FFFFFF"
+  ha-color-fill-disabled-quiet-resting: var(--cupertino-fill-4)
+  ha-color-fill-disabled-normal-resting: var(--cupertino-fill-4)
+  ha-color-fill-disabled-loud-resting: var(--cupertino-fill-3)
+  ha-color-on-disabled-quiet: var(--cupertino-label-3)
+  ha-color-on-disabled-normal: var(--cupertino-label-3)
+  ha-color-on-disabled-loud: var(--cupertino-label-3)
+  # primary
+  ha-color-border-primary-quiet: rgba(var(--cupertino-accent), 0.25)
+  ha-color-border-primary-normal: rgba(var(--cupertino-accent), 0.5)
+  ha-color-border-primary-loud: rgb(var(--cupertino-accent))
+  ha-color-fill-primary-quiet-resting: rgba(var(--cupertino-accent), 0.1)
+  ha-color-fill-primary-quiet-hover: rgba(var(--cupertino-accent), 0.14)
+  ha-color-fill-primary-quiet-active: rgba(var(--cupertino-accent), 0.2)
+  ha-color-fill-primary-normal-resting: rgba(var(--cupertino-accent), 0.15)
+  ha-color-fill-primary-normal-hover: rgba(var(--cupertino-accent), 0.2)
+  ha-color-fill-primary-normal-active: rgba(var(--cupertino-accent), 0.26)
+  ha-color-fill-primary-loud-resting: rgb(var(--cupertino-accent))
+  ha-color-fill-primary-loud-hover: rgba(var(--cupertino-accent), 0.88)
+  ha-color-fill-primary-loud-active: rgba(var(--cupertino-accent), 0.74)
+  ha-color-on-primary-quiet: rgb(var(--cupertino-accent))
+  ha-color-on-primary-normal: rgb(var(--cupertino-accent))
+  ha-color-on-primary-loud: "#FFFFFF"
+  # danger
+  ha-color-border-danger-quiet: rgba(var(--cupertino-red), 0.25)
+  ha-color-border-danger-normal: rgba(var(--cupertino-red), 0.5)
+  ha-color-border-danger-loud: rgb(var(--cupertino-red))
+  ha-color-fill-danger-quiet-resting: rgba(var(--cupertino-red), 0.1)
+  ha-color-fill-danger-quiet-hover: rgba(var(--cupertino-red), 0.14)
+  ha-color-fill-danger-quiet-active: rgba(var(--cupertino-red), 0.2)
+  ha-color-fill-danger-normal-resting: rgba(var(--cupertino-red), 0.15)
+  ha-color-fill-danger-normal-hover: rgba(var(--cupertino-red), 0.2)
+  ha-color-fill-danger-normal-active: rgba(var(--cupertino-red), 0.26)
+  ha-color-fill-danger-loud-resting: rgb(var(--cupertino-red))
+  ha-color-fill-danger-loud-hover: rgba(var(--cupertino-red), 0.88)
+  ha-color-fill-danger-loud-active: rgba(var(--cupertino-red), 0.74)
+  ha-color-on-danger-quiet: rgb(var(--cupertino-red))
+  ha-color-on-danger-normal: rgb(var(--cupertino-red))
+  ha-color-on-danger-loud: "#FFFFFF"
+  # warning
+  ha-color-border-warning-quiet: rgba(var(--cupertino-orange), 0.25)
+  ha-color-border-warning-normal: rgba(var(--cupertino-orange), 0.5)
+  ha-color-border-warning-loud: rgb(var(--cupertino-orange))
+  ha-color-fill-warning-quiet-resting: rgba(var(--cupertino-orange), 0.1)
+  ha-color-fill-warning-quiet-hover: rgba(var(--cupertino-orange), 0.14)
+  ha-color-fill-warning-quiet-active: rgba(var(--cupertino-orange), 0.2)
+  ha-color-fill-warning-normal-resting: rgba(var(--cupertino-orange), 0.15)
+  ha-color-fill-warning-normal-hover: rgba(var(--cupertino-orange), 0.2)
+  ha-color-fill-warning-normal-active: rgba(var(--cupertino-orange), 0.26)
+  ha-color-fill-warning-loud-resting: rgb(var(--cupertino-orange))
+  ha-color-fill-warning-loud-hover: rgba(var(--cupertino-orange), 0.88)
+  ha-color-fill-warning-loud-active: rgba(var(--cupertino-orange), 0.74)
+  ha-color-on-warning-quiet: rgb(var(--cupertino-orange-text))
+  ha-color-on-warning-normal: rgb(var(--cupertino-orange-text))
+  ha-color-on-warning-loud: "#FFFFFF"
+  # success
+  ha-color-border-success-quiet: rgba(var(--cupertino-green), 0.25)
+  ha-color-border-success-normal: rgba(var(--cupertino-green), 0.5)
+  ha-color-border-success-loud: rgb(var(--cupertino-green))
+  ha-color-fill-success-quiet-resting: rgba(var(--cupertino-green), 0.1)
+  ha-color-fill-success-quiet-hover: rgba(var(--cupertino-green), 0.14)
+  ha-color-fill-success-quiet-active: rgba(var(--cupertino-green), 0.2)
+  ha-color-fill-success-normal-resting: rgba(var(--cupertino-green), 0.15)
+  ha-color-fill-success-normal-hover: rgba(var(--cupertino-green), 0.2)
+  ha-color-fill-success-normal-active: rgba(var(--cupertino-green), 0.26)
+  ha-color-fill-success-loud-resting: rgb(var(--cupertino-green))
+  ha-color-fill-success-loud-hover: rgba(var(--cupertino-green), 0.88)
+  ha-color-fill-success-loud-active: rgba(var(--cupertino-green), 0.74)
+  ha-color-on-success-quiet: rgb(var(--cupertino-green-text))
+  ha-color-on-success-normal: rgb(var(--cupertino-green-text))
+  ha-color-on-success-loud: "#FFFFFF"
+
+  # ── State-kleuren (Woning-app logica) ─────────────────────────────────────
+  state-icon-color: rgb(var(--cupertino-gray))
+  state-active-color: rgb(var(--cupertino-accent))
+  state-inactive-color: rgb(var(--cupertino-gray))
+  state-unavailable-color: var(--cupertino-label-3)
+  state-icon-error-color: rgb(var(--cupertino-red))
+  state-light-active-color: rgb(var(--cupertino-yellow))
+  state-switch-active-color: rgb(var(--cupertino-green))
+  state-input_boolean-active-color: rgb(var(--cupertino-green))
+  state-automation-active-color: rgb(var(--cupertino-accent))
+  state-script-active-color: rgb(var(--cupertino-accent))
+  state-fan-active-color: rgb(var(--cupertino-cyan))
+  state-cover-active-color: rgb(var(--cupertino-indigo))
+  state-valve-active-color: rgb(var(--cupertino-blue))
+  state-media_player-active-color: rgb(var(--cupertino-pink))
+  state-vacuum-active-color: rgb(var(--cupertino-teal))
+  state-vacuum-error-color: rgb(var(--cupertino-red))
+  state-lawn_mower-active-color: rgb(var(--cupertino-teal))
+  state-lawn_mower-error-color: rgb(var(--cupertino-red))
+  state-humidifier-on-color: rgb(var(--cupertino-cyan))
+  state-siren-active-color: rgb(var(--cupertino-red))
+  state-update-active-color: rgb(var(--cupertino-orange))
+  state-plant-active-color: rgb(var(--cupertino-red))
+  state-person-home-color: rgb(var(--cupertino-green))
+  state-person-active-color: rgb(var(--cupertino-accent))
+  state-device_tracker-home-color: rgb(var(--cupertino-green))
+  state-device_tracker-active-color: rgb(var(--cupertino-accent))
+  state-binary_sensor-active-color: rgb(var(--cupertino-yellow))
+  state-climate-heat-color: rgb(var(--cupertino-orange))
+  state-climate-cool-color: rgb(var(--cupertino-blue))
+  state-climate-auto-color: rgb(var(--cupertino-green))
+  state-climate-heat-cool-color: rgb(var(--cupertino-green))
+  state-climate-dry-color: rgb(var(--cupertino-yellow))
+  state-climate-fan_only-color: rgb(var(--cupertino-cyan))
+  state-lock-locked-color: rgb(var(--cupertino-green))
+  state-lock-unlocked-color: rgb(var(--cupertino-red))
+  state-lock-open-color: rgb(var(--cupertino-red))
+  state-lock-jammed-color: rgb(var(--cupertino-red))
+  state-lock-locking-color: rgb(var(--cupertino-orange))
+  state-lock-unlocking-color: rgb(var(--cupertino-orange))
+  state-lock-opening-color: rgb(var(--cupertino-orange))
+  state-alarm_control_panel-armed_home-color: rgb(var(--cupertino-green))
+  state-alarm_control_panel-armed_away-color: rgb(var(--cupertino-green))
+  state-alarm_control_panel-armed_night-color: rgb(var(--cupertino-green))
+  state-alarm_control_panel-armed_vacation-color: rgb(var(--cupertino-green))
+  state-alarm_control_panel-armed_custom_bypass-color: rgb(var(--cupertino-green))
+  state-alarm_control_panel-arming-color: rgb(var(--cupertino-orange))
+  state-alarm_control_panel-disarming-color: rgb(var(--cupertino-orange))
+  state-alarm_control_panel-pending-color: rgb(var(--cupertino-orange))
+  state-alarm_control_panel-triggered-color: rgb(var(--cupertino-red))
+  state-alert-on-color: rgb(var(--cupertino-red))
+  state-alert-off-color: rgb(var(--cupertino-orange))
+  state-sensor-battery-high-color: rgb(var(--cupertino-green))
+  state-sensor-battery-medium-color: rgb(var(--cupertino-orange))
+  state-sensor-battery-low-color: rgb(var(--cupertino-red))
+  state-sun-above_horizon-color: rgb(var(--cupertino-yellow))
+  state-sun-below_horizon-color: rgb(var(--cupertino-indigo))
+  state-water_heater-eco-color: rgb(var(--cupertino-green))
+  state-water_heater-electric-color: rgb(var(--cupertino-orange))
+  state-water_heater-gas-color: rgb(var(--cupertino-orange))
+  state-water_heater-heat_pump-color: rgb(var(--cupertino-orange))
+  state-water_heater-high_demand-color: rgb(var(--cupertino-red))
+  state-water_heater-performance-color: rgb(var(--cupertino-red))
+  energy-grid-consumption-color: rgb(var(--cupertino-blue))
+  energy-grid-return-color: rgb(var(--cupertino-purple))
+  energy-solar-color: rgb(var(--cupertino-orange))
+  energy-non-fossil-color: rgb(var(--cupertino-green))
+  energy-battery-out-color: rgb(var(--cupertino-teal))
+  energy-battery-in-color: rgb(var(--cupertino-pink))
+  energy-gas-color: rgb(var(--cupertino-indigo))
+  energy-water-color: rgb(var(--cupertino-cyan))
+  history-unavailable-color: transparent
+  history-unknown-color: var(--cupertino-fill-3)
+
+  # Mushroom / veelgebruikte custom cards netjes laten meelopen
+  mush-rgb-state-light: var(--cupertino-yellow)
+  mush-rgb-state-switch: var(--cupertino-green)
+  mush-rgb-state-fan: var(--cupertino-cyan)
+  mush-rgb-state-cover: var(--cupertino-indigo)
+  mush-rgb-state-media-player: var(--cupertino-pink)
+  mush-rgb-state-vacuum: var(--cupertino-teal)
+  mush-rgb-state-entity: var(--cupertino-accent)
+  mush-rgb-red: var(--cupertino-red)
+  mush-rgb-pink: var(--cupertino-pink)
+  mush-rgb-purple: var(--cupertino-purple)
+  mush-rgb-indigo: var(--cupertino-indigo)
+  mush-rgb-blue: var(--cupertino-blue)
+  mush-rgb-cyan: var(--cupertino-cyan)
+  mush-rgb-teal: var(--cupertino-teal)
+  mush-rgb-green: var(--cupertino-green)
+  mush-rgb-yellow: var(--cupertino-yellow)
+  mush-rgb-amber: var(--cupertino-yellow)
+  mush-rgb-orange: var(--cupertino-orange)
+  mush-rgb-grey: var(--cupertino-gray)
+  mush-rgb-disabled: var(--cupertino-gray)
+
+  modes:
+    # ───────────────────────────── LICHT ─────────────────────────────────────
+    # "Levendig" (2026-12-14): verzadigde wallpaper in middentonen + frosted kaarten;
+    # het oude, lichtere licht voelde uitgewassen.
+    light:
+      cupertino-accent: 0, 122, 255 # systemBlue — pas dit aan voor een ander accent
+      cupertino-blue: 0, 122, 255
+      cupertino-green: 52, 199, 89
+      cupertino-green-text: 36, 138, 61 # donkerder groen voor tekst op lichte tint
+      cupertino-red: 255, 59, 48
+      cupertino-orange: 255, 149, 0
+      cupertino-orange-text: 201, 52, 0
+      cupertino-yellow: 245, 184, 0 # systemYellow iets dieper voor contrast op wit
+      cupertino-mint: 0, 199, 190
+      cupertino-teal: 48, 176, 199
+      cupertino-cyan: 50, 173, 230
+      cupertino-indigo: 88, 86, 214
+      cupertino-purple: 175, 82, 222
+      cupertino-pink: 255, 45, 85
+      cupertino-brown: 162, 132, 94
+      cupertino-gray: 142, 142, 147
+      cupertino-gray-2: 174, 174, 178
+      cupertino-gray-3: 199, 199, 204
+      cupertino-gray-4: 209, 209, 214
+      cupertino-gray-5: 229, 229, 234
+      cupertino-gray-6: 242, 242, 247
+      cupertino-label: 0, 0, 0
+      cupertino-label-2: rgba(30, 30, 42, 0.86)
+      cupertino-label-2-rgb: 30, 30, 42
+      cupertino-label-3: rgba(40, 40, 60, 0.42)
+      cupertino-separator: rgba(60, 60, 67, 0.18)
+      cupertino-fill: rgba(120, 120, 128, 0.2)
+      cupertino-fill-2: rgba(120, 120, 128, 0.16)
+      cupertino-fill-3: rgba(118, 118, 128, 0.12)
+      cupertino-fill-4: rgba(116, 116, 128, 0.08)
+      cupertino-bg: "#DCE2F2"
+      cupertino-bg-2: "#D0D7EA"
+      cupertino-bg-elevated: "#FFFFFF"
+      cupertino-bg-elevated-rgb: 255, 255, 255
+      # Materialen
+      cupertino-card-bg: rgba(255, 255, 255, 0.62)
+      cupertino-glass: rgba(255, 255, 255, 0.56)
+      cupertino-glass-thick: rgba(246, 246, 252, 0.86)
+      cupertino-glass-opaque: "#FFFFFF"
+      cupertino-blur: blur(30px) saturate(180%)
+      cupertino-rim: "inset 0 0 0 0.5px rgba(255, 255, 255, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(0, 0, 0, 0.05)"
+      cupertino-shadow-card: 0 10px 28px -8px rgba(30, 20, 90, 0.24)
+      cupertino-shadow-float: "0 18px 50px -8px rgba(20, 30, 70, 0.22), 0 4px 12px rgba(20, 30, 70, 0.08)"
+      cupertino-scrim: rgba(0, 0, 0, 0.22)
+      cupertino-segment-thumb: "#FFFFFF"
+      cupertino-knob-shadow: "0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12)"
+      cupertino-tooltip-bg: rgba(60, 60, 67, 0.86)
+      cupertino-specular: rgba(255, 255, 255, 0.55)
+      cupertino-wallpaper: "radial-gradient(ellipse 62vmax 58vmax at 10% 6%, rgba(40, 120, 255, 0.78), rgba(40, 120, 255, 0) 62%), radial-gradient(ellipse 56vmax 52vmax at 92% 10%, rgba(255, 92, 170, 0.62), rgba(255, 92, 170, 0) 60%), radial-gradient(ellipse 72vmax 60vmax at 84% 94%, rgba(112, 80, 240, 0.66), rgba(112, 80, 240, 0) 62%), radial-gradient(ellipse 60vmax 58vmax at 6% 96%, rgba(0, 186, 178, 0.6), rgba(0, 186, 178, 0) 60%), radial-gradient(ellipse 48vmax 40vmax at 52% 48%, rgba(255, 176, 96, 0.42), rgba(255, 176, 96, 0) 66%), linear-gradient(180deg, #A9BEEB, #C4AEE6)"
+    # ───────────────────────────── DONKER ────────────────────────────────────
+    dark:
+      cupertino-accent: 10, 132, 255
+      cupertino-blue: 10, 132, 255
+      cupertino-green: 48, 209, 88
+      cupertino-green-text: 48, 209, 88
+      cupertino-red: 255, 69, 58
+      cupertino-orange: 255, 159, 10
+      cupertino-orange-text: 255, 159, 10
+      cupertino-yellow: 255, 214, 10
+      cupertino-mint: 99, 230, 226
+      cupertino-teal: 64, 200, 224
+      cupertino-cyan: 100, 210, 255
+      cupertino-indigo: 94, 92, 230
+      cupertino-purple: 191, 90, 242
+      cupertino-pink: 255, 55, 95
+      cupertino-brown: 172, 142, 104
+      cupertino-gray: 142, 142, 147
+      cupertino-gray-2: 99, 99, 102
+      cupertino-gray-3: 72, 72, 74
+      cupertino-gray-4: 58, 58, 60
+      cupertino-gray-5: 44, 44, 46
+      cupertino-gray-6: 28, 28, 30
+      cupertino-label: 255, 255, 255
+      cupertino-label-2: rgba(235, 235, 245, 0.68)
+      cupertino-label-2-rgb: 235, 235, 245
+      cupertino-label-3: rgba(235, 235, 245, 0.32)
+      cupertino-separator: rgba(120, 120, 128, 0.34)
+      cupertino-fill: rgba(120, 120, 128, 0.36)
+      cupertino-fill-2: rgba(120, 120, 128, 0.32)
+      cupertino-fill-3: rgba(118, 118, 128, 0.24)
+      cupertino-fill-4: rgba(118, 118, 128, 0.18)
+      cupertino-bg: "#000000"
+      cupertino-bg-2: "#1C1C1E"
+      cupertino-bg-elevated: "#1C1C1E"
+      cupertino-bg-elevated-rgb: 28, 28, 30
+      cupertino-card-bg: rgba(44, 44, 48, 0.56)
+      cupertino-glass: rgba(34, 34, 38, 0.52)
+      cupertino-glass-thick: rgba(38, 38, 42, 0.76)
+      cupertino-glass-opaque: "#1C1C1E"
+      cupertino-blur: blur(30px) saturate(180%)
+      cupertino-rim: "inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.5)"
+      cupertino-shadow-card: 0 8px 24px -8px rgba(0, 0, 0, 0.5)
+      cupertino-shadow-float: "0 22px 60px -8px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.35)"
+      cupertino-scrim: rgba(0, 0, 0, 0.48)
+      cupertino-segment-thumb: rgba(120, 120, 128, 0.62)
+      cupertino-knob-shadow: "0 0.5px 4px rgba(0, 0, 0, 0.3), 0 6px 13px rgba(0, 0, 0, 0.3)"
+      cupertino-tooltip-bg: rgba(72, 72, 76, 0.92)
+      cupertino-specular: rgba(255, 255, 255, 0.14)
+      cupertino-wallpaper: "radial-gradient(ellipse 62vmax 58vmax at 12% 8%, rgba(24, 84, 210, 0.6), rgba(24, 84, 210, 0) 62%), radial-gradient(ellipse 56vmax 52vmax at 92% 12%, rgba(160, 44, 150, 0.42), rgba(160, 44, 150, 0) 60%), radial-gradient(ellipse 72vmax 60vmax at 84% 96%, rgba(70, 48, 190, 0.52), rgba(70, 48, 190, 0) 62%), radial-gradient(ellipse 60vmax 58vmax at 6% 94%, rgba(0, 120, 132, 0.44), rgba(0, 120, 132, 0) 60%), radial-gradient(ellipse 46vmax 38vmax at 54% 50%, rgba(210, 96, 40, 0.14), rgba(210, 96, 40, 0) 66%), linear-gradient(180deg, #05060C, #0A0714)"
+

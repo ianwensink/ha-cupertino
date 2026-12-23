@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Install the Cupertino theme",
+        "description": "Adds the Cupertino theme and its frontend module. Afterwards, reload the page and pick Cupertino in your user profile.\n\nThis is an unofficial community project. It is not affiliated with, endorsed by or sponsored by Apple Inc."
+      }
+    }
+  }
+}

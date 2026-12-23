@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Installs the test dependencies, with the frontend and Bluetooth pinned by Home Assistant itself
+# (the test plugin needs both, but does not pull in the matching versions).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python -m pip install -r requirements-dev.txt
+constraints=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
+python -m pip install -c "$constraints" habluetooth home-assistant-frontend

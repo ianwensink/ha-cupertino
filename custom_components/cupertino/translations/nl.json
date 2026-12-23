@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cupertino-thema installeren",
+        "description": "Voegt het Cupertino-thema en de bijbehorende frontend-module toe. Herlaad daarna de pagina en kies Cupertino in je gebruikersprofiel.\n\nDit is een onofficieel communityproject. Het is niet gelieerd aan, goedgekeurd of gesponsord door Apple Inc."
+      }
+    }
+  }
+}
